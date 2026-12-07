@@ -1,0 +1,6 @@
+{
+  "name": "Termo — Jogo de Palavras",
+  "description": "Jogo de adivinhação de palavras de 5 letras em português brasileiro nos modos Clássico, Dueto, Quarteto e Treino Livre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

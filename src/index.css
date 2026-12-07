@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #2b2326;
+    --bg-surface: #3c3135;
+    --bg-surface-hover: #493c41;
+    --bg-key: #4c4044;
+    --bg-key-hover: #5c4e53;
+    --border-subtle: #5f5056;
+    --border-active: #dcd5d7;
+    --text-primary: #faf7f5;
+    --text-secondary: #b9aeb2;
+    --color-correct: #3aa394;
+    --color-present: #d3ad69;
+    --color-absent: #211b1d;
+    --color-correct-hc: #2563eb;
+    --color-present-hc: #ea580c;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tile animations using compositor-only transforms and opacity */
+@keyframes tilePop {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rowShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15%,
+  45%,
+  75% {
+    transform: translateX(-6px);
+  }
+  30%,
+  60%,
+  90% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes tileFlipReveal {
+  0% {
+    transform: rotateX(0deg);
+  }
+  49% {
+    transform: rotateX(90deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes tileBounceWin {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  70% {
+    transform: translateY(2px);
+  }
+}
+
+.animate-tile-pop {
+  animation: tilePop 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-row-shake {
+  animation: rowShake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-tile-flip {
+  animation: tileFlipReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tile-win {
+  animation: tileBounceWin 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-pop,
+  .animate-row-shake,
+  .animate-tile-flip,
+  .animate-tile-win {
+    animation: none !important;
+  }
+}
